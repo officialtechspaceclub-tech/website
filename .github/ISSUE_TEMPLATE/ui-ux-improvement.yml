@@ -1,0 +1,56 @@
+name: "UI or UX improvement"
+description: "Propose a change to an existing layout or interaction."
+labels: ["type: improvement", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Use a short, specific issue title. A maintainer will review and assign the issue before work starts."
+  - type: input
+    id: page
+    attributes:
+      label: "Page or component"
+      description: "Enter the route or component this change affects."
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "Current implementation"
+      description: "Describe the existing layout or interaction and where visitors struggle."
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: "Proposed improvement"
+      description: "Explain what should change."
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: "Design reference or Figma link"
+      description: "Share a link reviewers can access. Write “Not available” if a design has yet to be created."
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Screenshots"
+      description: "Attach examples of the current design or a mockup. Write “Unavailable” and explain if needed."
+    validations:
+      required: true
+  - type: textarea
+    id: responsive
+    attributes:
+      label: "Responsive considerations"
+      description: "Describe expected mobile, tablet, and desktop behaviour or explain why the change is limited to one viewport."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Expected outcome"
+      description: "Explain how a reviewer can tell the experience improved."
+    validations:
+      required: true

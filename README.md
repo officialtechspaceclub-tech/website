@@ -15,6 +15,10 @@ Open http://localhost:3000. Run `pnpm lint`, `pnpm typecheck`, and `pnpm build` 
 
 Set `SITE_URL` to the public site origin at build time so the sitemap and robots metadata use the correct host. The local build defaults to `http://localhost:3000`.
 
+## Contributing
+
+Open an issue, get it assigned, and work on a branch named for that issue. Open a linked PR into `main` with test evidence. An authorised maintainer reviews and merges it after the required checks pass. See the [contribution guide](.github/CONTRIBUTING.md) and [pull request guidelines](.github/PULL_REQUEST_GUIDELINES.md).
+
 ## Architecture
 
 | Area | Source |

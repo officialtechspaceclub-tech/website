@@ -1,0 +1,42 @@
+name: "Documentation or content update"
+description: "Request an update to project documentation or public website copy."
+labels: ["type: documentation", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Use a short, specific issue title. A maintainer will review and assign the issue before work starts."
+  - type: input
+    id: page
+    attributes:
+      label: "Documentation or page requiring changes"
+      description: "Enter a file path, page URL, or section heading."
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "Current state"
+      description: "Describe what is missing, outdated, or incorrect."
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: "Proposed changes"
+      description: "Include proposed wording or describe the edits."
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: "Relevant references"
+      description: "Link approved sources or related issues. Write “None” if there are no references."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Expected outcome"
+      description: "Describe what readers should be able to understand or do after the update."
+    validations:
+      required: true

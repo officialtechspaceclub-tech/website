@@ -1,0 +1,64 @@
+name: "General task"
+description: "Propose maintenance or coordination work that does not fit another form."
+labels: ["status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Use a short, specific issue title. A maintainer will review and assign the issue before work starts."
+  - type: textarea
+    id: description
+    attributes:
+      label: "Task description"
+      description: "Summarise the work in a few sentences."
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: "Objective"
+      description: "Explain why the work matters."
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Scope of work"
+      description: "List the files, areas, or activities covered and any exclusions."
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: "Expected deliverables"
+      description: "Describe what the assignee should hand over."
+    validations:
+      required: true
+  - type: dropdown
+    id: department
+    attributes:
+      label: "Responsible department"
+      description: "Suggest a department. The maintainer will confirm assignment."
+      options:
+        - "Developer"
+        - "Social Media"
+        - "Management"
+        - "Design"
+        - "Mentor"
+        - "Multiple departments"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies"
+      description: "Link blockers or related issues. Write “None” if there are no known dependencies."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance criteria"
+      description: "List what the reviewer should verify before closing the issue."
+    validations:
+      required: true

@@ -1,0 +1,75 @@
+name: "Bug report"
+description: "Report a problem you can reproduce on the TechSpace website."
+labels: ["type: bug", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Use a short, specific issue title. A maintainer will review and assign the issue before work starts."
+  - type: textarea
+    id: description
+    attributes:
+      label: "Bug description"
+      description: "Summarise the problem and who it affects."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      description: "List the actions in order, starting from the page you opened."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behaviour"
+      description: "What should have happened?"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual behaviour"
+      description: "What happened instead? Include any visible error text."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Screenshots or recordings"
+      description: "Attach images or a short recording. Write “Unavailable” and explain if you cannot attach one. Remove personal details."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Browser and device"
+      description: "List the browser and version, device, operating system, and viewport size if relevant."
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: "Relevant page or component"
+      description: "Enter the URL, route, or component name."
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Suggested priority"
+      description: "Choose the impact level. A maintainer will confirm it."
+      options:
+        - "Low"
+        - "Medium"
+        - "High"
+        - "Critical"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Additional context"
+      description: "Include when it started or other useful details. Write “None” if there is nothing else to add."
+    validations:
+      required: true

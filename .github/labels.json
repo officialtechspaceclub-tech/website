@@ -1,0 +1,122 @@
+[
+  {
+    "name": "type: bug",
+    "color": "d73a4a",
+    "description": "Report of incorrect or broken behaviour"
+  },
+  {
+    "name": "type: feature",
+    "color": "a2eeef",
+    "description": "Request for a new capability"
+  },
+  {
+    "name": "type: improvement",
+    "color": "1d76db",
+    "description": "Improvement to an existing experience"
+  },
+  {
+    "name": "type: documentation",
+    "color": "0075ca",
+    "description": "Documentation or website content change"
+  },
+  {
+    "name": "type: refactor",
+    "color": "5319e7",
+    "description": "Internal restructuring with the same behaviour"
+  },
+  {
+    "name": "dept: developer",
+    "color": "c5def5",
+    "description": "Developer department"
+  },
+  {
+    "name": "dept: social-media",
+    "color": "bfdadc",
+    "description": "Social Media department"
+  },
+  {
+    "name": "dept: management",
+    "color": "fef2c0",
+    "description": "Management department"
+  },
+  {
+    "name": "dept: design",
+    "color": "f9d0c4",
+    "description": "Design department"
+  },
+  {
+    "name": "dept: mentor",
+    "color": "d4c5f9",
+    "description": "Mentor guidance or technical review"
+  },
+  {
+    "name": "priority: critical",
+    "color": "b60205",
+    "description": "Urgent issue with major impact or a release blocker"
+  },
+  {
+    "name": "priority: high",
+    "color": "d93f0b",
+    "description": "Significant impact that needs prompt attention"
+  },
+  {
+    "name": "priority: medium",
+    "color": "fbca04",
+    "description": "Normal priority with a clear impact"
+  },
+  {
+    "name": "priority: low",
+    "color": "0e8a16",
+    "description": "Minor impact or lower urgency"
+  },
+  {
+    "name": "status: triage",
+    "color": "ededed",
+    "description": "New issue awaiting maintainer review"
+  },
+  {
+    "name": "status: approved",
+    "color": "c2e0c6",
+    "description": "Work approved and ready for assignment"
+  },
+  {
+    "name": "status: in-progress",
+    "color": "bfd4f2",
+    "description": "Assigned contributor is implementing the task"
+  },
+  {
+    "name": "status: review",
+    "color": "c5def5",
+    "description": "Pull request is ready for review"
+  },
+  {
+    "name": "status: blocked",
+    "color": "e99695",
+    "description": "Progress is blocked pending another action"
+  },
+  {
+    "name": "status: completed",
+    "color": "0e8a16",
+    "description": "Accepted work is complete"
+  },
+  {
+    "name": "good first issue",
+    "color": "7057ff",
+    "description": "Good for newcomers"
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "Extra attention is needed"
+  },
+  {
+    "name": "duplicate",
+    "color": "cfd3d7",
+    "description": "This issue or pull request already exists"
+  },
+  {
+    "name": "wontfix",
+    "color": "ffffff",
+    "description": "This will not be worked on"
+  }
+]
