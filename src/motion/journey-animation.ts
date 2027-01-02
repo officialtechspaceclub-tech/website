@@ -15,10 +15,6 @@ export function startJourneyAnimation(scope: HTMLElement, measure: () => void) {
       opacity: 1, y: 0, ease: 'none',
       scrollTrigger: { trigger: scope.querySelector('.universe')!, start: 'top 50%', end: 'top top', scrub: true },
     });
-    gsap.fromTo('.trajectory-reveal', { strokeDashoffset: 1 }, {
-      strokeDashoffset: 0, ease: 'none',
-      scrollTrigger: { trigger: scope.querySelector('.journey')!, start: 'top 82%', end: 'bottom 55%', scrub: true },
-    });
     scope.querySelectorAll('.planet-art').forEach((planet) => {
       gsap.fromTo(planet, { y: 17 }, {
         y: -17, ease: 'none',

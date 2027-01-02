@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import '@fontsource/archivo-black/latin-400.css';
 import '@fontsource-variable/inter/wght.css';
 import '../styles.css';
+import '../page-editorial.css';
 
 export const metadata: Metadata = {
   title: { default: 'TechSpace', template: '%s | TechSpace' },

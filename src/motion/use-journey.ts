@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createOrbit } from './orbit';
 
 export function useJourney(onDark: (dark: boolean) => void) {
   const root = useRef<HTMLElement>(null);
@@ -10,13 +11,17 @@ export function useJourney(onDark: (dark: boolean) => void) {
     const wave = scope.querySelector<SVGSVGElement>('.rising-wave')!;
     const sections = [...scope.querySelectorAll<HTMLElement>('[data-stop]')];
     const header = document.querySelector<HTMLElement>('.site-header');
+    const orbit = createOrbit(scope);
     let stopOffsets: number[] = [];
     let waveBottom = 0;
     let navOffset = 0;
     let chapter = '';
     let inverted: boolean | undefined;
+    let frame = 0;
 
     function update() {
+      frame = 0;
+      orbit.update(window.scrollY);
       const index = stopOffsets.findLastIndex((top) => top <= window.scrollY + window.innerHeight * .48);
       const next = sections[index]?.id ?? 'home';
       if (next !== chapter) {
@@ -30,11 +35,16 @@ export function useJourney(onDark: (dark: boolean) => void) {
       }
     }
 
+    function scheduleUpdate() {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    }
+
     function measure() {
       stopOffsets = sections.map((section) => section.getBoundingClientRect().top + window.scrollY);
       waveBottom = universe.getBoundingClientRect().top + window.scrollY - wave.clientHeight * .6;
       navOffset = header ? header.offsetHeight / 2 : 36;
-      update();
+      orbit.measure();
+      scheduleUpdate();
     }
 
     const visible = new IntersectionObserver((entries) => {
@@ -43,7 +53,10 @@ export function useJourney(onDark: (dark: boolean) => void) {
     scope.querySelectorAll('.scene, .mission').forEach((scene) => visible.observe(scene));
     const resize = new ResizeObserver(measure);
     resize.observe(scope);
-    window.addEventListener('scroll', update, { passive: true });
+    scope.querySelectorAll('.scene, .scene-visual, .scene-content, .mission').forEach((element) => resize.observe(element));
+    window.addEventListener('resize', measure);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    orbit.reducedMotion.addEventListener('change', scheduleUpdate);
     measure();
 
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
@@ -73,7 +86,10 @@ export function useJourney(onDark: (dark: boolean) => void) {
       disposed = true;
       motion.removeEventListener('change', updateMotion);
       stopAnimation?.();
-      window.removeEventListener('scroll', update);
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('scroll', scheduleUpdate);
+      orbit.reducedMotion.removeEventListener('change', scheduleUpdate);
       visible.disconnect();
       resize.disconnect();
     };
