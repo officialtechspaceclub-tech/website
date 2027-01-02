@@ -15,6 +15,20 @@ export function OrbitMark() {
   );
 }
 
+export function SymbolIcon({ name }: { name: string }) {
+  const shapes: Record<string, string> = {
+    code: 'm9 6-6 6 6 6m6-12 6 6-6 6m-2-15-2 18',
+    pen: 'm5 15-2 6 6-2L21 7l-4-4L5 15Zm9-9 4 4',
+    calendar: 'M4 6h16v15H4zm0 5h16M8 3v6m8-6v6',
+    people: 'M4 13h6l7 5V6l-7 5H4zm2 0 2 7m12-11q4 3 0 6',
+    play: 'M5 3l16 9-16 9V3Z',
+    page: 'M5 3h10l4 4v14H5zm5 8h5m-5 4h5',
+    pin: 'M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z',
+    clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2',
+  };
+  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"><path d={shapes[name]} /></svg>;
+}
+
 export function Astronaut({ x = 0, y = 0, scale = 1, tilt = 0, accent = '#b86b4b', wave = false }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${tilt}) scale(${scale})`}
@@ -175,12 +189,30 @@ function Frames() {
   );
 }
 
+export function OrbitShip() {
+  return (
+    <g stroke="#080808" strokeWidth="1.6" strokeLinejoin="round">
+      <path d="M-8-3h-17l4-4 14 1m-1 9h-17l4 4 14-1" fill="#c47755" />
+      <path d="M-14-6l-4-8 10 3 7 5m-13 12-4 8 10-3 7-5" fill="#839d98" />
+      <path d="M-17-6C-8-16 13-13 23 0 13 13-8 16-17 6Z" fill="#eedcc5" />
+      <path d="M14-7q5 3 9 7-4 4-9 7l-3-3v-8Z" fill="#c47755" />
+      <circle cx="-1" cy="0" r="7" fill="#839d98" />
+      <path d="M-6 1v-2a5 5 0 0 1 10 0v2a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3Z" fill="#eedcc5" strokeWidth=".8" />
+      <path d="M-4-1a3 3 0 0 1 6 0v2h-6Z" fill="#141613" stroke="none" />
+      <path d="M-3-1h1" stroke="#eedcc5" strokeWidth=".65" strokeLinecap="round" />
+    </g>
+  );
+}
+
 export function Shuttle() {
   return (
-    <svg viewBox="0 0 370 240" aria-hidden="true">
+    <svg className="mission-landing" viewBox="0 0 370 240" aria-hidden="true">
       <Spark x={33} y={107} size={8} />
       <Spark x={316} y={59} size={11} />
-      <Spark x={344} y={137} size={5} />
+      <Spark x={347} y={97} size={4} />
+      <Spark x={44} y={165} size={4} />
+      <path d="M19 206C40 177 98 164 164 164c65 0 122 16 146 42-27 21-79 31-145 31-60 0-117-9-146-31Z" fill="#838b7b" stroke="#080808" strokeWidth="3" />
+      <path d="M27 208c55 17 123 23 194 13m37-9c13-3 26-7 37-13" fill="none" stroke="#343d35" strokeWidth="1.5" opacity=".75" />
       <g stroke="#080808" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
         <path d="M70 172C66 125 106 65 151 30c46 35 84 95 81 142Z" fill="#eedcc5" />
         <path d="M70 172l-23 20h205l-20-20M115 65l36-35 37 36q-35 14-73-1Z" fill="#c47755" />
@@ -189,7 +221,8 @@ export function Shuttle() {
         <path d="m121 173-25 32h72l13-32Z" fill="#c5a17f" />
         <path d="m115 181 60 0m-66 8h62m-69 8h66" fill="none" opacity=".55" />
       </g>
-      <Astronaut x={241} y={157} scale={0.88} tilt={9} wave />
+      <Astronaut x={241} y={157} scale={0.88} tilt={9} />
+      <circle className="arrival-point" cx="323" cy="145" r="4.5" fill="none" stroke="#eedcc5" strokeWidth="1" opacity=".36" />
     </svg>
   );
 }

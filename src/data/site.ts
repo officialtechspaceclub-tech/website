@@ -5,6 +5,8 @@ import { benefits } from './legacy-techspace/activities';
 export { community, journey, pastEvents, benefits };
 
 export const tagline = 'Possibilities as vast as space.';
+export const aboutIntroduction = 'We’re the student-led technology community at SRM University Sonipat. We learn by building, share what we discover, and make it easier for other students to get started.';
+export const joinIntroduction = 'Build with other students, learn practical skills, and help shape what TechSpace does next.';
 export const routes = ['about', 'events', 'projects', 'team', 'gallery', 'join'] as const;
 export type Route = typeof routes[number];
 export type Page = Route | 'home';
@@ -20,19 +22,26 @@ export const pageCopy = {
 } satisfies Record<Route, { label: string; title: string; description: string }>;
 
 export const sections = [
-  { id: 'about', nav: 'About', label: '01 / ABOUT', title: ['WHO WE ARE.'], color: 'beige',
-    description: 'We’re the student-led technology community at SRM University Sonipat. We learn by building, share what we discover, and make it easier for other students to get started.' },
-  { id: 'events', nav: 'Events', label: '02 / EVENTS', title: ['OUR EVENTS.'], color: 'terracotta',
-    description: 'Workshops, competitions, and hands-on sessions give us a place to learn from each other and make something together.' },
-  { id: 'projects', nav: 'Projects', label: '03 / PROJECTS', title: ['WHAT WE BUILD.'], color: 'sage',
-    description: 'We explore practical problems students run into, from finding their way around campus to getting help in a familiar chat.' },
-  { id: 'team', nav: 'Team', label: '04 / OUR PEOPLE', title: ['MEET THE', 'CREW.'], color: 'beige',
-    description: 'Meet the students who organize our events, share what we learn, and keep TechSpace moving.' },
-  { id: 'gallery', nav: 'Gallery', label: '05 / GALLERY', title: ['MEMORIES', 'IN ORBIT.'], color: 'terracotta',
-    description: 'Go inside the workshops and competitions that brought our community together, from coding sprints to digital art.' },
+  { id: 'about', nav: 'About', label: '01 / ABOUT', title: 'Who we are.', color: 'beige' },
+  { id: 'events', nav: 'Events', label: '02 / EVENTS', title: 'What’s happening.', color: 'terracotta' },
+  { id: 'projects', nav: 'Projects', label: '03 / PROJECTS', title: 'What we build.', color: 'sage' },
+  { id: 'team', nav: 'Team', label: '04 / TEAM', title: 'Our people.', color: 'beige' },
+  { id: 'gallery', nav: 'Gallery', label: '05 / GALLERY', title: 'Memories in orbit.', color: 'terracotta' },
 ] as const;
 
-export const projects = [
+type Project = {
+  id: string;
+  name: string;
+  category: string;
+  subtitle: string;
+  description: string;
+  screenshot?: { src: string; alt: string };
+  technologies?: string[];
+  contributors?: string[];
+  repository?: string;
+};
+
+export const projects: Project[] = [
   { id: 'vertex', name: 'Vertex', category: 'Campus software', subtitle: 'CampusOS', description: 'A campus operating system concept focused on the student experience.' },
   { id: 'alfred', name: 'Alfred', category: 'AI', subtitle: 'WhatsApp AI', description: 'An AI project concept built around getting help in WhatsApp.' },
 ];
