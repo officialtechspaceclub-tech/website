@@ -1,19 +1,13 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-const waveEnd = 'M0 57C137 91 244 117 366 86C498 52 616 10 735 54C861 103 957 137 1064 105C1198 66 1318 19 1440 26V185H0Z';
+import { useEffect, useRef, useState } from 'react';
 
 export function useJourney(onDark: (dark: boolean) => void) {
   const root = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState('home');
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const scope = root.current!;
-    const hero = scope.querySelector('.hero')!;
     const universe = scope.querySelector('.universe')!;
     const wave = scope.querySelector<SVGSVGElement>('.rising-wave')!;
-    const wavePath = wave.querySelector('path')!;
     const sections = [...scope.querySelectorAll<HTMLElement>('[data-stop]')];
     const header = document.querySelector<HTMLElement>('.site-header');
     let stopOffsets: number[] = [];
@@ -43,29 +37,6 @@ export function useJourney(onDark: (dark: boolean) => void) {
       update();
     }
 
-    const animations = gsap.matchMedia();
-    animations.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.to(wavePath, {
-        attr: { d: waveEnd }, ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-      });
-      gsap.fromTo('.starfield', { opacity: 0, y: -24 }, {
-        opacity: 1, y: 0, ease: 'none',
-        scrollTrigger: { trigger: universe, start: 'top 50%', end: 'top top', scrub: true },
-      });
-      gsap.to('.trajectory-reveal', {
-        strokeDashoffset: 0, ease: 'none',
-        scrollTrigger: { trigger: '.journey', start: 'top 82%', end: 'bottom 55%', scrub: true },
-      });
-      gsap.utils.toArray<SVGSVGElement>('.planet-art').forEach((planet) => {
-        const scene = planet.closest('.scene')!;
-        gsap.fromTo(planet, { y: 17 }, {
-          y: -17, ease: 'none',
-          scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true },
-        });
-      });
-    }, scope);
-
     const visible = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) target.classList.toggle('in-view', isIntersecting);
     });
@@ -73,17 +44,40 @@ export function useJourney(onDark: (dark: boolean) => void) {
     const resize = new ResizeObserver(measure);
     resize.observe(scope);
     window.addEventListener('scroll', update, { passive: true });
-    ScrollTrigger.addEventListener('refresh', measure);
     measure();
+
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    let disposed = false;
+    let stopAnimation: (() => void) | undefined;
+
+    function updateMotion() {
+      if (!motion.matches) {
+        stopAnimation?.();
+        stopAnimation = undefined;
+        return;
+      }
+      if (stopAnimation) return;
+      void import('./journey-animation').then(({ startJourneyAnimation }) => {
+        // The user may navigate away or change their motion preference while the chunk loads.
+        if (disposed || !motion.matches || stopAnimation) return;
+        stopAnimation = startJourneyAnimation(scope, measure);
+      }).catch((error: unknown) => {
+        if (!disposed) console.error('Unable to load journey animations', error);
+      });
+    }
+
+    motion.addEventListener('change', updateMotion);
+    updateMotion();
+
     return () => {
+      disposed = true;
+      motion.removeEventListener('change', updateMotion);
+      stopAnimation?.();
       window.removeEventListener('scroll', update);
-      ScrollTrigger.removeEventListener('refresh', measure);
       visible.disconnect();
       resize.disconnect();
-      animations.revert();
     };
   }, [onDark]);
-
 
   return { root, current };
 }

@@ -3,9 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { MouseEventHandler } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CrewPortrait, OrbitMark, Planet, Shuttle, Spark } from './art';
+import { CrewPortrait, OrbitMark, Planet, Shuttle } from './art';
 import Image from 'next/image';
 import { DedicatedPage } from './pages';
 import { useJourney } from './motion/use-journey';
@@ -13,22 +11,12 @@ import { community, pageCopy, pageFromPath, pastEvents, projects, sections, tagl
 import { departments, leadership } from './data/team';
 import type { Page } from './data/site';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export type Navigate = MouseEventHandler<HTMLAnchorElement>;
 
 const waveStart = 'M0 94C148 23 222 43 366 96C501 148 584 137 735 95C854 62 966 105 1064 102C1181 98 1321 22 1440 26V185H0Z';
 const desktopPath = 'M5 0C11 4 34 1 34 8S9 14 16 19S80 18 82 26S98 35 81 40S14 39 15 47S3 54 20 59S85 58 87 66S98 74 82 78S17 77 17 85S13 92 26 96S46 99 51 100';
 const mobilePath = 'M8 0C6 4 91 3 91 9S97 16 79 19S8 22 8 27S1 35 20 38S92 42 92 48S95 55 77 59S8 61 8 67S4 74 21 78S91 83 91 88S92 96 52 100';
 const stops = [{ id: 'home', nav: 'Home' }, ...sections, { id: 'join', nav: 'Join' }];
-
-const stars = Array.from({ length: 117 }, (_, index) => {
-  const random = (seed: number) => {
-    const value = Math.sin(seed * 127.1 + 72.41) * 43758.5453;
-    return value - Math.floor(value);
-  };
-  return { x: random(index * 3) * 1000, y: random(index * 3 + 1) * 2800, size: random(index * 3 + 2) };
-});
 
 export function Arrow() {
   return <span aria-hidden="true">↗</span>;
@@ -77,18 +65,6 @@ function Rail({ current, dark }: { current: string; dark: boolean }) {
       </a>
     ))}
   </nav>;
-}
-
-function Stars() {
-  return (
-    <div className="starfield" aria-hidden="true">
-      <svg viewBox="0 0 1000 2800" preserveAspectRatio="none">
-        {stars.map(({ x, y, size }, index) => size > 0.927
-          ? <Spark key={index} x={x} y={y} size={3 + size * 4} />
-          : <circle key={index} cx={x} cy={y} r={0.5 + size * .85} fill="currentColor" opacity={0.26 + size * 0.55} />)}
-      </svg>
-    </div>
-  );
 }
 
 function Trajectory({ mobile }: { mobile: boolean }) {
@@ -171,7 +147,7 @@ function Home({ navigate, onDark, dark }: { navigate: Navigate; onDark: (dark: b
       </section>
       <div className="universe">
         <svg className="rising-wave" viewBox="0 0 1440 185" preserveAspectRatio="none" aria-hidden="true"><path d={waveStart} /></svg>
-        <Stars />
+        <div className="starfield" aria-hidden="true" />
         <div className="journey">
           <Trajectory mobile={false} /><Trajectory mobile />
           {sections.map(({ id, label, title, color, description }) => (
@@ -222,7 +198,6 @@ export default function Site({ initialPage }: { initialPage: Page }) {
     if (target) target.scrollIntoView({ behavior: 'instant' });
     else window.scrollTo({ top: scroll, behavior: 'instant' });
     document.getElementById('main')?.focus({ preventScroll: true });
-    ScrollTrigger.refresh();
   }, []);
 
   const animatePage = useCallback((next: Page, hash: string, scroll: number) => {
