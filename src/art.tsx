@@ -197,7 +197,7 @@ export function Shuttle() {
 const portraitCrops: Record<string, string> = {
   'aryan-tyagi': '371 168 148 170',
   'aman-yadav': '627 388 130 148',
-  'harsh-wardhan': '1070 378 138 156',
+  'harsh-wardhan': '24 167 158 171',
   'aryan-tailor': '1182 171 149 169',
   'aryan-tathagat': '331 382 131 150',
   'javin': '27 384 129 151',

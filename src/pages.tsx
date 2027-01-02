@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import Image from 'next/image';
-import gsap from 'gsap';
 import { CrewPortrait, OrbitMark, Spark } from './art';
 import { benefits, community, journey, pageCopy, pastEvents, projects } from './data/site';
 import type { EventPhoto, Route } from './data/site';
@@ -43,16 +42,7 @@ function ProfileCard({ member, heading: Heading = 'h3' }: { member: Member; head
 function DepartmentTabs() {
   const [selected, setSelected] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const panel = useRef<HTMLDivElement>(null);
   const id = useId();
-
-  useLayoutEffect(() => {
-    if (!panel.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const context = gsap.context(() => {
-      gsap.fromTo('.profile-card', { x: 12, opacity: 0 }, { x: 0, opacity: 1, duration: .28, stagger: .05 });
-    }, panel);
-    return () => context.revert();
-  }, [selected]);
 
   function select(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const count = departments.length;
@@ -75,10 +65,10 @@ function DepartmentTabs() {
         <Icon name={icon} />{name}
       </button>)}
     </div>
-    <div className="department-panel" id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${selected}`} tabIndex={0} ref={panel}>
+    <div className="department-panel" id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${selected}`} tabIndex={0}>
       <div className="department-intro"><h3>{department.name}</h3><p>{department.mission}</p></div>
       <div><p className="eyebrow">Department leadership</p>
-        <div className="department-leads">
+        <div className="department-leads" key={department.id}>
           {teamMembers.filter((member) => member.department === department.id)
             .map((member) => <ProfileCard key={member.id} member={member} heading="h4" />)}
         </div>
