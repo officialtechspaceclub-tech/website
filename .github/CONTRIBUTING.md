@@ -1,6 +1,6 @@
 # Contributing to TechSpace
 
-TechSpace contributors work on assigned issues in short-lived branches. Check existing work before starting, link every PR to its issue, and leave merging to someone other than the author on the authorised maintainer team.
+TechSpace contributors work on assigned issues in short-lived branches. Check existing work before starting and link every PR to its issue. Follow the [maintainer merge policy](PULL_REQUEST_GUIDELINES.md#review-the-change).
 
 ## Assign the work first
 
@@ -77,7 +77,7 @@ For a fork, fetch and rebase on `upstream/main`, then push to `origin`. During a
 - Work only on an assigned issue and its dedicated branch.
 - Keep `main` free of direct commits and pushes.
 - Keep every PR linked to the assigned issue.
-- Leave approval and merging to authorised maintainers other than the author.
+- Leave approval to an authorised maintainer other than the author. Only authorised maintainers can merge, and only the named exception in the [merge policy](PULL_REQUEST_GUIDELINES.md#review-the-change) can merge their own approved PR.
 - Coordinate overlapping edits before touching shared files. Keep secrets and private environment files out of commits and screenshots.
 
 See the [pull request guidelines](PULL_REQUEST_GUIDELINES.md) for the reviewer checklist and GitHub enforcement setup.

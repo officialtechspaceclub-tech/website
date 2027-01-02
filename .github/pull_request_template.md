@@ -42,4 +42,4 @@ Explain what changed and how it meets the issue’s acceptance criteria.
 - [ ] The diff contains no secrets or private environment files.
 - [ ] I updated the relevant documentation where needed.
 
-An authorised maintainer must approve and merge this PR. Keep it open until changes are addressed, conversations are resolved, and required checks pass.
+An authorised maintainer other than the author must approve this PR. Keep it open until changes are addressed, conversations are resolved, and required checks pass. Follow the [maintainer merge policy](https://github.com/officialtechspaceclub-tech/website/blob/main/.github/PULL_REQUEST_GUIDELINES.md#review-the-change) for who may merge.
