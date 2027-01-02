@@ -33,15 +33,15 @@ The hero sticks while the Next.js page continues to scroll normally. GSAP interp
 
 ## Update content
 
-- Update shared descriptions, concept projects, and department assignments in `src/data/site.ts`.
-- The [published TechSpace site](https://techspacesrmuniversity.vercel.app/) and its matching local checkout supplied the profile, event, and community records. The import retains source URLs and details under `src/data/legacy-techspace/`.
+- Update shared descriptions and concept projects in `src/data/site.ts`. Update the current roster, roles, and department assignments in `src/data/team.ts`.
+- The [published TechSpace site](https://techspacesrmuniversity.vercel.app/) and its matching local checkout supplied the event and community records and existing profile details. The import retains source URLs and details under `src/data/legacy-techspace/`.
 - Gallery photos are optimized WebP copies of the published event photos. To add a photo, add its record under the event and serve its WebP file in `public/gallery/` using the photo ID as the filename. Next.js creates responsive image variants and the album lightbox loads the selected image.
 - Team avatars come from the supplied contact sheet. Avatar crops are associated with member IDs in `src/art.tsx`. Keep those mappings stable across homepage and directory cards.
 - The Join page uses the previously published community channels. Update their URLs in `community.js` if the club changes them.
 
 ## Content still needed
 
-Confirm the current executive and department roster before publishing an updated directory. The imported profiles cover published leadership and leads. Additional department members and co-leads need approved data where the published source lacks them.
+The current roster lists twelve officers and department representatives. Profile links and details are shown where available in the existing records.
 
 The project page contains clearly labeled design-brief concepts for Vertex and Alfred. Verified TechSpace project ownership, technology stacks, contributors, repositories, and deployments are pending. Confirm upcoming events, registration links, the official contact email, and a formal recruitment application URL when available.
 

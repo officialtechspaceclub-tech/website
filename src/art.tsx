@@ -195,15 +195,18 @@ export function Shuttle() {
 }
 
 const portraitCrops: Record<string, string> = {
-  'anjali-thakur': '204 168 145 166',
-  'aryan-arya': '24 167 158 171',
-  'anshul-yadav': '471 583 140 147',
   'aryan-tyagi': '371 168 148 170',
   'aman-yadav': '627 388 130 148',
-  'khushbu-chauhan': '1026 174 137 160',
   'harsh-wardhan': '1070 378 138 156',
   'aryan-tailor': '1182 171 149 169',
   'aryan-tathagat': '331 382 131 150',
+  'javin': '27 384 129 151',
+  'vansh-kumar': '923 386 136 154',
+  'ananay': '470 580 144 153',
+  'shreyansi': '1227 583 131 148',
+  'kinjal-suneja': '622 583 136 151',
+  'navyanshi': '174 579 143 155',
+  'piyush-kumar': '1073 583 130 149',
 };
 
 export function CrewPortrait({ memberId, lazy = false }: { memberId: string; lazy?: boolean }) {

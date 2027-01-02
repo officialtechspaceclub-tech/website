@@ -5,8 +5,10 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { CrewPortrait, OrbitMark, Spark } from './art';
-import { benefits, community, departments, journey, leadership, memberById, pageCopy, pastEvents, projects, teamMembers } from './data/site';
-import type { EventPhoto, Member, Route } from './data/site';
+import { benefits, community, journey, pageCopy, pastEvents, projects } from './data/site';
+import type { EventPhoto, Route } from './data/site';
+import { departments, leadership, teamMembers } from './data/team';
+import type { Member } from './data/team';
 import type { Navigate } from './site';
 
 function Icon({ name }: { name: string }) {
@@ -21,14 +23,14 @@ function Icon({ name }: { name: string }) {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"><path d={shapes[name]} /></svg>;
 }
 
-function ProfileCard({ member, role, heading: Heading = 'h3' }: { member: Member; role?: string; heading?: 'h3' | 'h4' }) {
+function ProfileCard({ member, heading: Heading = 'h3' }: { member: Member; heading?: 'h3' | 'h4' }) {
   const links = Object.entries(member.links).filter((entry): entry is [string, string] => Boolean(entry[1]));
   return <article className="profile-card">
     <CrewPortrait memberId={member.id} />
     <div className="profile-details">
-      <p className="profile-role">{role ?? member.role}</p>
+      <p className="profile-role">{member.role}</p>
       <Heading>{member.name}</Heading>
-      <p>{member.focusArea}</p>
+      {member.focusArea && <p>{member.focusArea}</p>}
     </div>
     {links.length > 0 && <ul className="profile-links" aria-label={`${member.name} links`}>
       {links.map(([type, href]) => <li key={type}><a href={href}>
@@ -77,7 +79,8 @@ function DepartmentTabs() {
       <div className="department-intro"><h3>{department.name}</h3><p>{department.mission}</p></div>
       <div><p className="eyebrow">Department leadership</p>
         <div className="department-leads">
-          {department.leads.map((id) => <ProfileCard key={id} member={memberById(id)} heading="h4" />)}
+          {teamMembers.filter((member) => member.department === department.id)
+            .map((member) => <ProfileCard key={member.id} member={member} heading="h4" />)}
         </div>
       </div>
     </div>
@@ -88,12 +91,12 @@ function TeamPage() {
   return <>
     <section className="leadership" aria-labelledby="executive-title">
       <h2 className="sr-only" id="executive-title">Executive leadership</h2>
-      {leadership.map(({ member, role }) => <ProfileCard key={member.id} member={member} role={role} />)}
+      {leadership.map((member) => <ProfileCard key={member.id} member={member} />)}
     </section>
     <DepartmentTabs />
     <details className="team-directory">
-      <summary>Published team directory ({teamMembers.length})</summary>
-      <h2 className="sr-only">Published profiles</h2>
+      <summary>Team directory ({teamMembers.length})</summary>
+      <h2 className="sr-only">Team profiles</h2>
       <div className="profile-grid">{teamMembers.map((member) => <ProfileCard key={member.id} member={member} />)}</div>
     </details>
   </>;

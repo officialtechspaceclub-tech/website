@@ -17,6 +17,8 @@ The production build was served on a Windows development machine and exercised i
 | Repeated navigation | Six Home–Team round trips left the same window scroll, resize, and popstate listener counts. |
 | Automated accessibility | axe reported zero WCAG 2.0 A, WCAG 2.0 AA, and WCAG 2.1 AA violations on the default state of all seven routes. Lighthouse also verified heading order and target size after the Team fixes. |
 
+For the subsequent roster update, Playwright verified both homepage leadership cards, all 12 names and roles in the directory, and every department tab at 1440 px and 390 px. The production build and ESLint passed again.
+
 ## Lighthouse 13.9.1
 
 | Page | Profile | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |

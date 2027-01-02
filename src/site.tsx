@@ -9,7 +9,8 @@ import { CrewPortrait, OrbitMark, Planet, Shuttle, Spark } from './art';
 import Image from 'next/image';
 import { DedicatedPage } from './pages';
 import { useJourney } from './motion/use-journey';
-import { community, leadership, pageCopy, pageFromPath, pastEvents, projects, sections, tagline } from './data/site';
+import { community, pageCopy, pageFromPath, pastEvents, projects, sections, tagline } from './data/site';
+import { departments, leadership } from './data/team';
 import type { Page } from './data/site';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -138,11 +139,11 @@ function SectionPreview({ id, navigate }: { id: typeof sections[number]['id']; n
   if (id === 'team') {
     return <>
       <div className="crew-preview">
-        {leadership.map(({ member, role }) => <a key={member.id} href="/team" onClick={navigate}>
-          <CrewPortrait memberId={member.id} lazy /><span><small>{role}</small><strong>{member.name}</strong></span>
+        {leadership.map(({ id, name, role }) => <a key={id} href="/team" onClick={navigate}>
+          <CrewPortrait memberId={id} lazy /><span><small>{role}</small><strong>{name}</strong></span>
         </a>)}
       </div>
-      <p className="department-list">Engineering · Design · Events · Outreach</p>
+      <p className="department-list">{departments.map(({ name }) => name).join(' · ')}</p>
     </>;
   }
   if (id === 'gallery') {
