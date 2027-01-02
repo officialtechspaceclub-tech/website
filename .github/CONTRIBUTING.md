@@ -70,14 +70,16 @@ For a fork, fetch and rebase on `upstream/main`, then push to `origin`. During a
 1. Open a PR against `main`. Complete the template and enter `Closes #24` in the body with the actual issue number.
 2. Use a draft if work or validation is still in progress. Mark it ready when the diff is ready to review, request a maintainer review, and ask the triager to move the issue to `status: review`.
 3. Address requested changes on the same branch. Reply to review comments with what changed, ask the reviewer to verify the resolution, and request fresh approval after the final push.
-4. An authorised maintainer checks the approval, conversations, and CI before merging. The closing keyword closes the issue on merge. A maintainer moves its status to `status: completed`.
+4. A contributor with merge permissions checks the approval, conversations, and CI before merging. The closing keyword closes the issue on merge. A maintainer moves its status to `status: completed`.
+
+GitHub protects `main` with one eligible approval from someone other than the author and a passing **Quality checks** run from GitHub Actions. Force pushes to `main` are blocked. Requesting fresh review after the final push and following the maintainer merge policy are part of the team’s review process. [Active main ruleset](https://github.com/officialtechspaceclub-tech/website/rules/31093964)
 
 ## Rules for contributors
 
 - Work only on an assigned issue and its dedicated branch.
 - Keep `main` free of direct commits and pushes.
 - Keep every PR linked to the assigned issue.
-- Leave approval to an authorised maintainer other than the author. Only authorised maintainers can merge, and only the named exception in the [merge policy](PULL_REQUEST_GUIDELINES.md#review-the-change) can merge their own approved PR.
+- Ask an authorised maintainer other than the author to approve. Follow the [merge policy](PULL_REQUEST_GUIDELINES.md#review-the-change) if you have merge permissions.
 - Coordinate overlapping edits before touching shared files. Keep secrets and private environment files out of commits and screenshots.
 
 See the [pull request guidelines](PULL_REQUEST_GUIDELINES.md) for the reviewer checklist and GitHub enforcement setup.
