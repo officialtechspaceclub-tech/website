@@ -29,6 +29,7 @@ p, h1, h2, h3, h4 { margin: 0; }
 ::selection { background: var(--planet-sage); color: var(--bg-space); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 main:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link {
   position: fixed;
   top: .5rem;
@@ -383,7 +384,7 @@ main:focus { outline: none; }
 .profile-card .crew-portrait { width: 100%; max-width: 8rem; margin-inline: auto; transform-origin: bottom; transition: transform .23s ease; }
 .profile-card:hover .crew-portrait { transform: rotate(-4deg) translateY(-2px); }
 .profile-details { border-left: 1px solid rgb(8 8 8 / 22%); padding-inline-start: .75rem; min-width: 0; }
-.profile-details h3 { font-size: clamp(1.06rem, 2vw, 1.65rem); letter-spacing: -.055em; line-height: 1.1; margin-top: .38rem; overflow-wrap: anywhere; }
+.profile-details :is(h3, h4) { font-size: clamp(1.06rem, 2vw, 1.65rem); letter-spacing: -.055em; line-height: 1.1; margin-top: .38rem; overflow-wrap: anywhere; }
 .profile-details > p:not(.profile-role) { color: #342f27; font-size: .79rem; margin-top: .35rem; line-height: 1.38; }
 .profile-details .profile-role, .leadership .profile-role {
   display: inline-block;
@@ -397,6 +398,7 @@ main:focus { outline: none; }
   line-height: 1.38;
 }
 .profile-links { list-style: none; display: grid; gap: .38rem; margin: 0; padding: .3rem 0 .3rem .65rem; border-left: 1px solid rgb(8 8 8 / 22%); font-size: .7rem; }
+.profile-links a { display: inline-flex; align-items: center; min-width: 1.5rem; min-height: 1.5rem; gap: .2rem; }
 .profile-links a:hover { text-decoration: underline; }
 .departments { margin-top: 2.25rem; }
 .departments > .eyebrow { font-size: .82rem; letter-spacing: .15em; }

@@ -21,13 +21,13 @@ function Icon({ name }: { name: string }) {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"><path d={shapes[name]} /></svg>;
 }
 
-function ProfileCard({ member, role }: { member: Member; role?: string }) {
+function ProfileCard({ member, role, heading: Heading = 'h3' }: { member: Member; role?: string; heading?: 'h3' | 'h4' }) {
   const links = Object.entries(member.links).filter((entry): entry is [string, string] => Boolean(entry[1]));
   return <article className="profile-card">
     <CrewPortrait memberId={member.id} />
     <div className="profile-details">
       <p className="profile-role">{role ?? member.role}</p>
-      <h3>{member.name}</h3>
+      <Heading>{member.name}</Heading>
       <p>{member.focusArea}</p>
     </div>
     {links.length > 0 && <ul className="profile-links" aria-label={`${member.name} links`}>
@@ -77,7 +77,7 @@ function DepartmentTabs() {
       <div className="department-intro"><h3>{department.name}</h3><p>{department.mission}</p></div>
       <div><p className="eyebrow">Department leadership</p>
         <div className="department-leads">
-          {department.leads.map((id) => <ProfileCard key={id} member={memberById(id)} />)}
+          {department.leads.map((id) => <ProfileCard key={id} member={memberById(id)} heading="h4" />)}
         </div>
       </div>
     </div>
@@ -86,12 +86,14 @@ function DepartmentTabs() {
 
 function TeamPage() {
   return <>
-    <section className="leadership" aria-label="Executive leadership">
+    <section className="leadership" aria-labelledby="executive-title">
+      <h2 className="sr-only" id="executive-title">Executive leadership</h2>
       {leadership.map(({ member, role }) => <ProfileCard key={member.id} member={member} role={role} />)}
     </section>
     <DepartmentTabs />
     <details className="team-directory">
       <summary>Published team directory ({teamMembers.length})</summary>
+      <h2 className="sr-only">Published profiles</h2>
       <div className="profile-grid">{teamMembers.map((member) => <ProfileCard key={member.id} member={member} />)}</div>
     </details>
   </>;
