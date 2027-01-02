@@ -1,0 +1,76 @@
+name: "Feature request"
+description: "Propose a new capability and explain the need it addresses."
+labels: ["type: feature", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Use a short, specific issue title. A maintainer will review and assign the issue before work starts."
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem statement"
+      description: "Who needs this, and what are they unable to do today?"
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Proposed solution"
+      description: "Describe how the feature would work for a visitor or contributor."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Expected outcome"
+      description: "Explain the result or benefit the feature should deliver."
+    validations:
+      required: true
+  - type: dropdown
+    id: department
+    attributes:
+      label: "Department involved"
+      description: "Choose the department most closely involved."
+      options:
+        - "Developer"
+        - "Social Media"
+        - "Management"
+        - "Design"
+        - "Mentor"
+        - "Multiple departments"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: "UI references or screenshots"
+      description: "Link mockups or attach examples. Write “None” if there are no references yet."
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies"
+      description: "Link related issues, assets, or decisions. Write “None” if there are no known dependencies."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance criteria"
+      description: "List the observable behaviours that will show the feature is complete."
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Suggested priority"
+      description: "Choose the impact level. A maintainer will confirm it."
+      options:
+        - "Low"
+        - "Medium"
+        - "High"
+        - "Critical"
+    validations:
+      required: true
